@@ -1,1 +1,47 @@
-<p>book-list works!</p>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Lista de Libros</h2>
+  <a routerLink="/books/new" class="btn btn-primary">+ Nuevo Libro</a>
+</div>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+@if (loading) {
+  <div class="text-center my-4">
+    <div class="spinner-border" role="status"></div>
+  </div>
+}
+
+@if (!loading && books.length === 0 && !errorMessage) {
+  <p class="text-muted">No hay libros disponibles.</p>
+}
+
+@if (!loading && books.length > 0) {
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Páginas</th>
+        <th>Fecha de Publicación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (book of books; track book.id) {
+        <tr>
+          <td>{{ book.id }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.pageCount }}</td>
+          <td>{{ book.publishDate | date:'shortDate' }}</td>
+          <td>
+            <a [routerLink]="['/books', book.id]" class="btn btn-sm btn-info me-1">Ver</a>
+            <a [routerLink]="['/books', book.id, 'edit']" class="btn btn-sm btn-warning me-1">Editar</a>
+            <button (click)="deleteBook(book.id)" class="btn btn-sm btn-danger">Eliminar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

@@ -1,1 +1,95 @@
-<p>book-form works!</p>
+<h2>{{ isEditMode ? 'Editar Libro' : 'Nuevo Libro' }}</h2>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+@if (successMessage) {
+  <div class="alert alert-success">{{ successMessage }}</div>
+}
+
+@if (loading) {
+  <div class="text-center my-4">
+    <div class="spinner-border" role="status"></div>
+  </div>
+}
+
+@if (!loading) {
+  <form (ngSubmit)="onSubmit()" #bookForm="ngForm">
+    <div class="mb-3">
+      <label for="bookId" class="form-label">ID</label>
+      <input
+        id="bookId"
+        type="number"
+        class="form-control"
+        [(ngModel)]="book.id"
+        name="id"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="bookTitle" class="form-label">Título</label>
+      <input
+        id="bookTitle"
+        type="text"
+        class="form-control"
+        [(ngModel)]="book.title"
+        name="title"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="bookDescription" class="form-label">Descripción</label>
+      <textarea
+        id="bookDescription"
+        class="form-control"
+        [(ngModel)]="book.description"
+        name="description"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="bookPageCount" class="form-label">Número de Páginas</label>
+      <input
+        id="bookPageCount"
+        type="number"
+        class="form-control"
+        [(ngModel)]="book.pageCount"
+        name="pageCount"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="bookExcerpt" class="form-label">Extracto</label>
+      <textarea
+        id="bookExcerpt"
+        class="form-control"
+        [(ngModel)]="book.excerpt"
+        name="excerpt"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="bookPublishDate" class="form-label">Fecha de publicación</label>
+      <input
+        id="bookPublishDate"
+        type="datetime-local"
+        class="form-control"
+        [(ngModel)]="book.publishDate"
+        name="publishDate"
+      />
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="bookForm.invalid">
+        {{ isEditMode ? 'Guardar cambios' : 'Crear libro' }}
+      </button>
+      <a routerLink="/books" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+}
