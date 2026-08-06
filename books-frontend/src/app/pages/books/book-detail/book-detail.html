@@ -1,1 +1,30 @@
-<p>book-detail works!</p>
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+@if (loading) {
+  <div class="text-center my-4">
+    <div class="spinner-border" role="status"></div>
+  </div>
+}
+
+@if (!loading && book) {
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">{{ book.title }}</h4>
+      <span class="badge bg-secondary">ID: {{ book.id }}</span>
+    </div>
+    <div class="card-body">
+      <p><strong>Descripción:</strong> {{ book.description }}</p>
+      <p><strong>Páginas:</strong> {{ book.pageCount }}</p>
+      <p><strong>Fecha de Publicación:</strong> {{ book.publishDate | date:'mediumDate' }}</p>
+      <hr>
+      <p><strong>Extracto:</strong></p>
+      <p class="text-muted">{{ book.excerpt }}</p>
+    </div>
+    <div class="card-footer">
+      <a routerLink="/books" class="btn btn-secondary me-2">← Volver</a>
+      <a [routerLink]="['/books', book.id, 'edit']" class="btn btn-warning">Editar</a>
+    </div>
+  </div>
+}
