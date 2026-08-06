@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BooksTechnicalTest.WebAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fdf2679de5829719340cc67dd7c413c1ffd9c2f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("BooksTechnicalTest.WebAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BooksTechnicalTest.WebAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
